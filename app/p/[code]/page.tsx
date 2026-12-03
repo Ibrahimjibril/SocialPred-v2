@@ -68,6 +68,12 @@ export default function PredictionPage() {
     }
   }
 
+  function shareOnX() {
+    const text = p ? "Join my prediction: " + p.question : "Join my prediction on SocialPred";
+    const u = "https://x.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(window.location.href);
+    window.open(u, "_blank", "noopener,noreferrer");
+  }
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -129,6 +135,9 @@ export default function PredictionPage() {
         </Link>
       )}
 
+      <button onClick={shareOnX} className="w-full rounded-lg bg-white py-2 text-sm font-semibold text-bg">
+        Share on X
+      </button>
       <button onClick={copyLink} className="w-full rounded-lg bg-raised py-2 text-sm text-ink">
         {copied ? "Link copied" : "Copy link"}
       </button>
